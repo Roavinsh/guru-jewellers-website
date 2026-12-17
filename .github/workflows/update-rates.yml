@@ -1,0 +1,21 @@
+name: Auto Update Gold & Silver Rates
+
+on:
+  schedule:
+    - cron: '30 4,8,12 * * *'
+  workflow_dispatch:
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch & Update Rates in Firestore
+        env:
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          RATEBOT_EMAIL: ${{ secrets.RATEBOT_EMAIL }}
+          RATEBOT_PASSWORD: ${{ secrets.RATEBOT_PASSWORD }}
+        run: python scripts/update_rates.py
