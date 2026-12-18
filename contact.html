@@ -29,6 +29,7 @@
 <a href="gold-silver-rates.html">Gold & Silver Rates</a>
 <a href="about.html">Our Story</a>
 <a class="active" href="contact.html">Contact</a>
+<a href="login.html">Login</a>
 </nav>
 </header>
 
@@ -74,6 +75,17 @@
 </div>
 
 </div>
+<div class="contact-card" style="margin-top:25px">
+<p class="eyebrow">BOOKING / ENQUIRY</p>
+<h3>Send Us a Message</h3>
+<form id="enquiryForm" style="display:grid;gap:12px;margin-top:12px">
+  <input id="custName" type="text" placeholder="Your Name" required style="padding:10px;border:1px solid #ddd;border-radius:6px;font-family:inherit">
+  <input id="custPhone" type="tel" placeholder="Phone / WhatsApp Number" required style="padding:10px;border:1px solid #ddd;border-radius:6px;font-family:inherit">
+  <textarea id="custMessage" rows="3" placeholder="Jewellery design ya enquiry ke baare mein likhein..." required style="padding:10px;border:1px solid #ddd;border-radius:6px;font-family:inherit"></textarea>
+  <button type="submit" class="contact-action call" style="border:none;cursor:pointer;width:fit-content">Send Enquiry</button>
+  <p id="enquiryStatus" style="margin:0;font-weight:600"></p>
+</form>
+</div>
 <p class="gallery-note" style="text-align:center;margin-top:30px">आपका विश्वास, हमारी पहचान।<br><strong>Guru Jewellers</strong> – Deviganj, Kaushambi.</p>
 </section>
 </main>
@@ -87,5 +99,6 @@
 <div class="copyright">© <span id="year"></span> Guru Jewellers. All rights reserved.</div>
 </footer>
 <script src="script.js"></script>
+<script type="module" src="./enquiry.js"></script>
 </body>
 </html>

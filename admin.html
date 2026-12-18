@@ -38,103 +38,32 @@ button{padding:13px 20px;border:0;border-radius:7px;cursor:pointer;font-size:16p
 <input id="silver" type="number" min="0" step="0.01">
 
 <button id="saveBtn">Save Rates</button>
+
+<hr style="margin:30px 0;border:none;border-top:1px solid #eee">
+<h2 style="color:#765323;margin-bottom:5px">Add Jewellery Product</h2>
+<label>Product Name</label>
+<input id="prodName" type="text" placeholder="e.g. Bridal Gold Necklace">
+<label>Category</label>
+<input id="prodCategory" type="text" placeholder="e.g. Gold / Silver / Bridal">
+<label>Weight (optional)</label>
+<input id="prodWeight" type="text" placeholder="e.g. 15g">
+<label>Price ₹ (optional)</label>
+<input id="prodPrice" type="number" placeholder="e.g. 115000">
+<label>Image Path / URL</label>
+<input id="prodImage" type="text" placeholder="e.g. images/jewellery/photo.jpg">
+<button id="addProductBtn" style="background:#765323;color:white;width:100%">Add Product</button>
+<div id="productList" style="margin-top:15px"></div>
+
+<hr style="margin:30px 0;border:none;border-top:1px solid #eee">
+<h2 style="color:#765323;margin-bottom:5px">Customer Enquiries</h2>
+<div id="enquiryList" style="margin-top:10px"></div>
+
 <button id="logoutBtn">Logout</button>
 </div>
 
 <p id="status">Please sign in with your authorized account.</p>
 </div>
 
-<script type="module">
-import { auth, googleProvider, db } from "./firebase.js";
-import { signInWithPopup, onAuthStateChanged, signOut }
-from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { doc, getDoc, setDoc, serverTimestamp }
-from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-const adminEmail = "rravinshh.m@gmail.com";
-const status = document.getElementById("status");
-const loginSection = document.getElementById("loginSection");
-const dashboard = document.getElementById("dashboard");
-const loginBtn = document.getElementById("loginBtn");
-const saveBtn = document.getElementById("saveBtn");
-const logoutBtn = document.getElementById("logoutBtn");
-
-loginBtn.addEventListener("click", async () => {
-  try {
-    status.textContent = "Signing in...";
-    await signInWithPopup(auth, googleProvider);
-  } catch(error) {
-    status.textContent = "Login failed: " + error.message;
-  }
-});
-
-onAuthStateChanged(auth, async (user) => {
-  loginSection.style.display = "none";
-  dashboard.style.display = "none";
-
-  if (!user) {
-    loginSection.style.display = "block";
-    status.textContent = "Please sign in with your authorized account.";
-    return;
-  }
-
-  if (user.email !== adminEmail || !user.emailVerified) {
-    status.textContent = "Access denied.";
-    await signOut(auth);
-    return;
-  }
-
-  try {
-    const adminDoc = await getDoc(doc(db, "admins", adminEmail));
-
-    if (adminDoc.exists() && adminDoc.data().role === "admin") {
-      const rateDoc = await getDoc(doc(db, "rates", "current"));
-      if (rateDoc.exists()) {
-        const rates = rateDoc.data();
-        document.getElementById("gold24k").value = rates.gold24k ?? 0;
-        document.getElementById("gold22k").value = rates.gold22k ?? 0;
-        document.getElementById("silver").value = rates.silver ?? 0;
-      }
-      dashboard.style.display = "block";
-      status.textContent = "Admin login successful!";
-    } else {
-      status.textContent = "Admin record not found.";
-      await signOut(auth);
-    }
-  } catch(error) {
-    status.textContent = "Error: " + error.message;
-  }
-});
-
-saveBtn.addEventListener("click", async () => {
-  const gold24k = Number(document.getElementById("gold24k").value);
-  const gold22k = Number(document.getElementById("gold22k").value);
-  const silver = Number(document.getElementById("silver").value);
-
-  if (![gold24k,gold22k,silver].every(v => Number.isFinite(v) && v > 0)) {
-    status.textContent = "Please enter all three rates greater than zero.";
-    return;
-  }
-
-  try {
-    saveBtn.disabled = true;
-    status.textContent = "Saving rates...";
-    await setDoc(doc(db, "rates", "current"), {
-      gold24k, gold22k, silver,
-      updatedAt: serverTimestamp(),
-      updatedBy: auth.currentUser.email
-    }, {merge:true});
-    status.textContent = "Rates saved successfully!";
-  } catch(error) {
-    status.textContent = "Save failed: " + error.message;
-  } finally {
-    saveBtn.disabled = false;
-  }
-});
-
-logoutBtn.addEventListener("click", async () => {
-  await signOut(auth);
-});
-</script>
+<script type="module" src="./admin-panel.js"></script>
 </body>
 </html>

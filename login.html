@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Login | Guru Jewellers</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.auth-card{max-width:440px;margin:40px auto;padding:28px;background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 5px 18px rgba(0,0,0,.06)}
+.auth-card h2{margin-top:0;color:#72502e;text-align:center}
+.auth-card input{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:6px;font-family:inherit;font-size:15px}
+.auth-btn{width:100%;padding:12px;margin-top:10px;border:none;border-radius:6px;font-weight:600;font-size:15px;cursor:pointer;color:#fff;background:#72502e}
+.auth-btn.secondary{background:#382719}
+.auth-btn.google{background:#16834a}
+.auth-btn.logout{background:#eee;color:#333}
+#authStatus{text-align:center;margin-top:14px;color:#b3261e;font-size:14px}
+#profileBox{display:none;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar">A legacy of trust • Deviganj, Kaushambi</div>
+<header class="site-header">
+<a class="brand" href="index.html"><span class="brand-mark">GJ</span><span>GURU <b>JEWELLERS</b><small>TIMELESS ELEGANCE</small></span></a>
+<button class="menu-toggle" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+<nav class="nav">
+<a href="index.html">Home</a>
+<a href="collections.html">Collections</a>
+<a href="gold-silver-rates.html">Gold & Silver Rates</a>
+<a href="about.html">Our Story</a>
+<a href="contact.html">Contact</a>
+<a class="active" href="login.html">Login</a>
+</nav>
+</header>
+
+<main class="section">
+<div class="auth-card">
+  <div id="authBox">
+    <h2>Customer Login</h2>
+    <input id="custEmail" type="email" placeholder="Email Address" required>
+    <input id="custPass" type="password" placeholder="Password (min 6 characters)" required>
+    <button id="emailLoginBtn" class="auth-btn">Login with Email</button>
+    <button id="emailSignupBtn" class="auth-btn secondary">Create New Account</button>
+    <hr style="margin:18px 0;border:none;border-top:1px solid #eee">
+    <button id="googleLoginBtn" class="auth-btn google">Continue with Google</button>
+  </div>
+
+  <div id="profileBox">
+    <h2 id="userInfo">Welcome!</h2>
+    <p>Aap Guru Jewellers mein successfully login ho chuke hain.</p>
+    <a href="collections.html" class="auth-btn" style="display:block;text-decoration:none;box-sizing:border-box">Explore Collections</a>
+    <button id="custLogoutBtn" class="auth-btn logout">Logout</button>
+  </div>
+
+  <p id="authStatus"></p>
+</div>
+</main>
+
+<footer>
+<div class="footer-main">
+<a class="brand inverse" href="index.html"><span class="brand-mark">GJ</span><span>GURU <b>JEWELLERS</b><small>TIMELESS ELEGANCE</small></span></a>
+<p>Deviganj, Kaushambi, Uttar Pradesh.</p>
+<div class="footer-links"><a href="collections.html">Collections</a><a href="gold-silver-rates.html">Daily rates</a><a href="about.html">Our Story</a><a href="contact.html">Contact</a></div>
+</div>
+<div class="copyright">© <span id="year"></span> Guru Jewellers. All rights reserved.</div>
+</footer>
+<script src="script.js"></script>
+<script type="module" src="./customer-auth.js"></script>
+</body>
+</html>
